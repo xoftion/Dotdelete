@@ -1,0 +1,18 @@
+Build a powerful agent system called DotX that functions as a full-featured X (Twitter) account management platform for backing up, cleaning, and rebranding an account. DotX must be designed as a Flask-based web application that can run on Render in production. It should include REST endpoints for every key operation and maintain long-term uptime using heartbeat, keep-alive ping, and respectful rate-limiting behavior to mimic human-like activity.
+ 
+DotX should use the official X API through Tweepy or the v2 endpoint with OAuth 1.0a authentication. It must fully comply with current free-tier rate limits (read and write) and automatically handle delays between requests to avoid API suspension. Include an adaptive delay logic that slows down the request rate when approaching limits.
+ 
+Core modules and their expected behaviors: AuthManager handles authentication using environment variables for keys and tokens. BackupManager fetches tweets, replies, retweets, and bookmarks, stores them in organized folders under /backups/{date}, and includes media downloads (images and videos). DeleteManager deletes tweets, replies, and retweets safely after user confirmation, with progress tracking and resume support if interrupted. RebrandManager updates display name, bio, and banner. MonetizationChecker retrieves monetization and payout data from /monetization and connected Stripe accounts. Compressor zips all backup data into a downloadable archive. KeepAlive maintains activity by pinging the app’s Render URL every 5 to 10 minutes to prevent sleeping. Heartbeat provides a visible endpoint (/heartbeat) showing current bot status, uptime, API usage percentage, and operation logs.
+ 
+DotX must include robust logging and error handling to prevent crashes. Use a central logger that records every API action, delay, and error into /logs/dotx.log with timestamps.
+ 
+All build instructions must be contained in build.sh and all start commands in start.sh. The Dockerfile should import both scripts properly for production. The app must automatically execute migrations, install dependencies, and start Flask through Gunicorn inside Docker.
+ 
+Include a clean README with no bullet points, no numbers, and no dashes. The README should describe DotX, its purpose, setup instructions, environment variables, and deployment steps for Render.
+ 
+Ensure DotX automatically checks API rate limits dynamically using Tweepy’s rate_limit_status or equivalent, and adjusts request frequency. The system must simulate human delay intervals, maintain session consistency, and reconnect if disconnected.
+ 
+Before final packaging, validate that DotX includes: Flask API routes for all major actions (backup, delete, rebrand, monetization, heartbeat) Dockerfile correctly importing build.sh and start.sh build.sh with dependency installation and environment setup start.sh with startup commands to run Flask or Gunicorn Automatic keep-alive ping scheduler every 5 to 10 minutes Visible heartbeat endpoint for monitoring Rate-limit and adaptive delay enforcement All environment variables stored in .env for secrets A final zipped backup output before any delete action
+ 
+The end result should be a fully functional, production-grade, Dockerized Flask application ready for Render deployment that behaves intelligently, respects API limits, stays awake continuously, and exposes all features via a clean web interface and API.
+ 
